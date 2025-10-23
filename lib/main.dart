@@ -35,13 +35,10 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: AppStrings.appName,
       debugShowCheckedModeBanner: false,
-
       theme: ThemeData(
         primaryColor: AppColors.primary,
         primarySwatch: _createMaterialColor(AppColors.primary),
-
         scaffoldBackgroundColor: AppColors.white,
-
         appBarTheme: const AppBarTheme(
           backgroundColor: AppColors.white,
           elevation: 0,
@@ -56,9 +53,6 @@ class MyApp extends StatelessWidget {
             statusBarIconBrightness: Brightness.dark,
           ),
         ),
-
-        fontFamily: 'Roboto',
-
         textTheme: const TextTheme(
           displayLarge: TextStyle(
             fontSize: 28,
@@ -74,7 +68,6 @@ class MyApp extends StatelessWidget {
           bodyMedium: TextStyle(fontSize: 14, color: AppColors.textSecondary),
           bodySmall: TextStyle(fontSize: 12, color: AppColors.textSecondary),
         ),
-
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: AppColors.white,
@@ -96,14 +89,13 @@ class MyApp extends StatelessWidget {
           ),
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: Colors.red),
+            borderSide: const BorderSide(color: AppColors.red),
           ),
           focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: Colors.red, width: 1.5),
+            borderSide: const BorderSide(color: AppColors.red, width: 1.5),
           ),
         ),
-
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,
@@ -119,11 +111,8 @@ class MyApp extends StatelessWidget {
             ),
           ),
         ),
-
         checkboxTheme: CheckboxThemeData(
-          fillColor: MaterialStateProperty.resolveWith<Color>((
-            Set<MaterialState> states,
-          ) {
+          fillColor: MaterialStateProperty.resolveWith<Color>((states) {
             if (states.contains(MaterialState.selected)) {
               return AppColors.primary;
             }
@@ -132,27 +121,8 @@ class MyApp extends StatelessWidget {
           checkColor: MaterialStateProperty.all(AppColors.white),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
         ),
-
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-
-        splashColor: AppColors.primary.withOpacity(0.1),
-        highlightColor: AppColors.primary.withOpacity(0.05),
       ),
-
       home: const LoginScreen(),
-
-      defaultTransition: Transition.rightToLeft,
-      transitionDuration: const Duration(milliseconds: 300),
-
-      locale: const Locale('en', 'US'),
-      fallbackLocale: const Locale('en', 'US'),
-
-      builder: (context, child) {
-        return MediaQuery(
-          data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
-          child: child!,
-        );
-      },
     );
   }
 
@@ -176,61 +146,5 @@ class MyApp extends StatelessWidget {
     }
 
     return MaterialColor(color.value, swatch);
-  }
-}
-
-class SplashScreen extends StatefulWidget {
-  const SplashScreen({Key? key}) : super(key: key);
-
-  @override
-  State<SplashScreen> createState() => _SplashScreenState();
-}
-
-class _SplashScreenState extends State<SplashScreen> {
-  @override
-  void initState() {
-    super.initState();
-    _navigateToLogin();
-  }
-
-  Future<void> _navigateToLogin() async {
-    await Future.delayed(const Duration(seconds: 2));
-
-    Get.off(() => const LoginScreen());
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.collections_bookmark_outlined,
-              size: 80,
-              color: AppColors.primary,
-            ),
-            const SizedBox(height: 20),
-
-            const Text(
-              AppStrings.appName,
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 40),
-
-            const CircularProgressIndicator(
-              color: AppColors.primary,
-              strokeWidth: 3,
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }
